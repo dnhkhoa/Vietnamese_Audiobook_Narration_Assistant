@@ -17,6 +17,8 @@ htmlcov/
 !.env.example
 data/processed/*
 !data/processed/.gitkeep
+data/audio/
+*.wav
 reports/
 tmp/
 temp/

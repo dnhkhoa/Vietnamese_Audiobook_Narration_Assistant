@@ -20,6 +20,13 @@ dev = [
   "pytest>=8.0",
   "ruff>=0.5.0",
 ]
+tts = [
+  "transformers>=4.40",
+  "torch>=2.0",
+  "librosa>=0.10",
+  "soundfile>=0.12",
+  "numpy>=1.22",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
