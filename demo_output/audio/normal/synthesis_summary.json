@@ -1,0 +1,11 @@
+{
+  "sentences": 5,
+  "style": "normal",
+  "sample_rate": 16000,
+  "total_audio_seconds": 23.808,
+  "total_inference_seconds": 41.154,
+  "avg_inference_seconds": 8.2307,
+  "overall_real_time_factor": 1.7286,
+  "clipped_sentences": 0,
+  "silent_sentences": 0
+}
