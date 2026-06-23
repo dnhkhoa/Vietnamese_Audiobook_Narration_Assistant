@@ -1,0 +1,9 @@
+record_id,source_id,paragraph_id,sentence_id,raw_text,cleaned_text,normalized_text,word_count,character_count,ending_punctuation,is_paragraph_end,is_title,is_dialogue,normalization_actions,warnings
+1847868d27b53750,sample-001,1,1,Chương 2,Chương 2,Chương hai,2,10,,True,True,False,['audiobook_expression_expansion'],[]
+1edeaf9474557e53,sample-001,2,1,"Ngày 02/06/2026, SV ngành CNTT tại TP.HCM đạt 95,5% mục tiêu.","Ngày 02/06/2026, SV ngành CNTT tại TP.HCM đạt 95,5% mục tiêu.","Ngày hai tháng sáu năm hai nghìn không trăm hai mươi sáu, sinh viên ngành Công nghệ thông tin tại Thành phố Hồ Chí Minh đạt chín mươi lăm phẩy năm phần trăm mục tiêu.",35,166,.,False,False,False,"['abbreviation_expansion', 'date_expansion', 'percentage_expansion']",[]
+eedd976c68f9e762,sample-001,2,2,Giá tài liệu là 120.000đ.,Giá tài liệu là 120.000đ.,Giá tài liệu là một trăm hai mươi nghìn đồng.,10,45,.,True,False,False,['currency_expansion'],[]
+e10f7890b91fde8e,sample-001,3,1,— Bạn đã đọc Mục 1.1 chưa?,— Bạn đã đọc Mục 1.1 chưa?,— Bạn đã đọc Mục một chấm một chưa?,8,35,?,True,False,True,['section_expression_expansion'],[]
+80fca1740a52b689,sample-001,4,1,— Tôi sẽ đọc vào lúc 14:30.,— Tôi sẽ đọc vào lúc 14:30.,— Tôi sẽ đọc vào lúc mười bốn giờ ba mươi phút.,11,47,.,True,False,True,['time_expansion'],[]
+a31694ebceb32fb1,sample-002,1,1,Phần 3.,Phần 3.,Phần ba.,2,8,.,False,False,False,['audiobook_expression_expansion'],[]
+ad7c987c9f95c250,sample-002,1,2,Doanh thu tăng 15%.,Doanh thu tăng 15%.,Doanh thu tăng mười lăm phần trăm.,7,34,.,False,False,False,['percentage_expansion'],[]
+af7f5d15b83115de,sample-002,1,3,Chi phí là 1.250.000 VNĐ.,Chi phí là 1.250.000 VNĐ.,Chi phí là một triệu hai trăm năm mươi nghìn đồng.,11,50,.,True,False,False,['currency_expansion'],[]
