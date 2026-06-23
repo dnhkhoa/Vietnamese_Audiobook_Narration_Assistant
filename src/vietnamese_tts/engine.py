@@ -12,8 +12,10 @@ stays engine-agnostic.
 
 from __future__ import annotations
 
+import logging
 import numpy as np
 
+LOGGER = logging.getLogger(__name__)
 DEFAULT_MODEL_NAME = "facebook/mms-tts-vie"
 
 
@@ -70,9 +72,26 @@ class VietnameseTTSEngine:
         import torch
 
         self._model.speaking_rate = speaking_rate
-        inputs = self._tokenizer(text, return_tensors="pt").to(self._device)
+        inputs = self._tokenizer(text, return_tensors="pt")
+        input_ids = inputs.get("input_ids")
+        if input_ids is None or input_ids.shape[1] == 0:
+            LOGGER.warning(
+                "Text %r produced empty tokenization; returning silence.",
+                text if len(text) < 120 else text[:120] + "...",
+            )
+            return np.zeros(int(0.1 * self.sample_rate), dtype=np.float32), self.sample_rate
+
+        inputs = inputs.to(self._device)
         with torch.no_grad():
-            waveform = self._model(**inputs).waveform
+            try:
+                waveform = self._model(**inputs).waveform
+            except RuntimeError as exc:
+                LOGGER.warning(
+                    "Synthesis failed for text %r: %s. Returning silence fallback.",
+                    text if len(text) < 120 else text[:120] + "...",
+                    exc,
+                )
+                return np.zeros(int(0.1 * self.sample_rate), dtype=np.float32), self.sample_rate
 
         audio = waveform.squeeze().detach().cpu().numpy().astype(np.float32)
         return audio, self.sample_rate

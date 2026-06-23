@@ -11,7 +11,7 @@ class PauseConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     # Pause after comma or light punctuation (seconds)
-    pause_comma: float = Field(default=0.12, description="Pause after comma.")
+    pause_comma: float = Field(default=0.18, description="Pause after comma.")
 
     # Pause after period, question mark, exclamation
     pause_period: float = Field(default=0.22, description="Pause after period/question/exclamation.")

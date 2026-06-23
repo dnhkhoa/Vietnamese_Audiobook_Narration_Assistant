@@ -27,6 +27,11 @@ tts = [
   "soundfile>=0.12",
   "numpy>=1.22",
 ]
+demo = [
+  "flask>=2.0",
+  "PyPDF2>=3.0",
+  "streamlit>=1.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
